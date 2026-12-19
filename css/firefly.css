@@ -1,0 +1,1147 @@
+/* ==========================================================================
+   Firefly Dreamwater Theme — Global Painterly Wave-Cake & Bubble Craft
+   Light: Sunset Apricot-Cream (background.webp) | Dark: Aqua Dreamwater (all.webp)
+   ========================================================================== */
+
+:root {
+  --ff-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ff-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Soft, plush, relaxing sunset sherbet palette */
+  --ff-accent: #e07d56;
+  --ff-accent-2: #5fb8ae;
+  --ff-accent-soft: rgba(232, 146, 110, 0.16);
+  --ff-pill-bg: rgba(248, 198, 172, 0.48);
+  --ff-pill-text: #9a4b2c;
+  --ff-pill-hover: rgba(240, 168, 134, 0.64);
+  --ff-pill-tier: rgba(234, 158, 124, 0.42);
+
+  /* 2-tier cake card backing (pure two-color overlap, zero 3rd-color stroke) */
+  --ff-card-surface: rgba(255, 252, 249, 0.80);
+  --ff-card-tier-back: rgba(244, 170, 134, 0.56);
+  --ff-card-tier-back-2: rgba(252, 208, 184, 0.42);
+  --ff-card-tier-back-hover: rgba(238, 150, 110, 0.68);
+  --ff-card-wash-1: rgba(252, 204, 178, 0.44);
+  --ff-card-wash-2: rgba(154, 222, 212, 0.28);
+  --ff-bubble-sheen: rgba(255, 255, 255, 0.72);
+  --ff-bubble-top-gloss: rgba(255, 255, 255, 0.94);
+  --ff-bubble-bottom-glow: rgba(244, 178, 144, 0.20);
+  --ff-card-shadow: 0 12px 30px rgba(132, 78, 52, 0.10);
+  --ff-card-shadow-hover: 0 22px 46px rgba(196, 114, 76, 0.18);
+
+  /* Global surface wave ribbons inside cards, post, TOC & capsule nav */
+  --ff-sw-1: rgba(250, 198, 170, 0.28);
+  --ff-sw-2: rgba(253, 218, 196, 0.40);
+  --ff-sw-3: rgba(168, 224, 216, 0.22);
+
+  /* 4-tier painterly wave cake (exact merge into lagoon) */
+  --ff-wave-1: rgba(248, 196, 168, 0.38);
+  --ff-wave-2: rgba(253, 218, 196, 0.54);
+  --ff-wave-3: rgba(255, 236, 222, 0.72);
+  --ff-wave-4: rgba(255, 248, 242, 0.84);
+  --ff-lagoon-top: rgba(255, 248, 242, 0.84);
+  --ff-lagoon-mid: rgba(255, 243, 234, 0.66);
+  --ff-lagoon-bottom: rgba(253, 238, 226, 0.76);
+
+  /* Floating cloud nav */
+  --ff-nav-bg: rgba(255, 252, 249, 0.82);
+  --ff-nav-tier: rgba(244, 174, 140, 0.48);
+  --ff-nav-text: #3e302a;
+
+  /* Hero soft aura */
+  --ff-hero-halo: radial-gradient(
+    ellipse 52% 48% at 50% 48%,
+    rgba(96, 52, 34, 0.24) 0%,
+    rgba(96, 52, 34, 0.08) 54%,
+    rgba(96, 52, 34, 0) 100%
+  );
+  --ff-avatar-ring: rgba(255, 252, 248, 0.94);
+  --ff-avatar-halo: rgba(252, 208, 180, 0.55);
+
+  /* Butterfly root tokens */
+  --global-bg: #fff8f2;
+  --font-color: #4c3d36;
+  --text-highlight-color: #2d221e;
+  --card-bg: var(--ff-card-surface);
+  --card-meta: #7e6b62;
+  --btn-bg: rgba(255, 252, 249, 0.84);
+  --btn-color: #544139;
+  --btn-hover-color: #e07d56;
+  --toc-link-color: #63534c;
+  --blockquote-color: #5a4840;
+  --blockquote-bg: rgba(248, 212, 192, 0.30);
+  --hr-border: rgba(232, 162, 128, 0.30);
+  --scrollbar-color: rgba(232, 146, 110, 0.52);
+  --card-box-shadow: var(--ff-card-shadow);
+  --card-hover-box-shadow: var(--ff-card-shadow-hover);
+}
+
+[data-theme='dark'] {
+  /* Soft, serene dreamwater mint-aqua palette */
+  --ff-accent: #7ae8ca;
+  --ff-accent-2: #8ad4f8;
+  --ff-accent-soft: rgba(122, 232, 202, 0.16);
+  --ff-pill-bg: rgba(122, 232, 202, 0.18);
+  --ff-pill-text: #a6f5df;
+  --ff-pill-hover: rgba(122, 232, 202, 0.28);
+  --ff-pill-tier: rgba(96, 214, 188, 0.28);
+
+  --ff-card-surface: rgba(15, 31, 50, 0.76);
+  --ff-card-tier-back: rgba(104, 224, 198, 0.24);
+  --ff-card-tier-back-2: rgba(116, 198, 244, 0.16);
+  --ff-card-tier-back-hover: rgba(122, 232, 202, 0.36);
+  --ff-card-wash-1: rgba(92, 225, 184, 0.16);
+  --ff-card-wash-2: rgba(116, 202, 244, 0.14);
+  --ff-bubble-sheen: rgba(156, 242, 224, 0.18);
+  --ff-bubble-top-gloss: rgba(210, 248, 255, 0.42);
+  --ff-bubble-bottom-glow: rgba(102, 228, 200, 0.18);
+  --ff-card-shadow: 0 16px 38px rgba(4, 12, 24, 0.42);
+  --ff-card-shadow-hover: 0 24px 52px rgba(92, 225, 184, 0.18);
+
+  --ff-sw-1: rgba(116, 228, 204, 0.12);
+  --ff-sw-2: rgba(102, 184, 236, 0.16);
+  --ff-sw-3: rgba(146, 240, 222, 0.14);
+
+  --ff-wave-1: rgba(112, 228, 202, 0.18);
+  --ff-wave-2: rgba(86, 168, 218, 0.26);
+  --ff-wave-3: rgba(24, 52, 82, 0.60);
+  --ff-wave-4: rgba(13, 27, 45, 0.84);
+  --ff-lagoon-top: rgba(13, 27, 45, 0.84);
+  --ff-lagoon-mid: rgba(12, 26, 44, 0.64);
+  --ff-lagoon-bottom: rgba(10, 22, 38, 0.76);
+
+  --ff-nav-bg: rgba(14, 29, 48, 0.78);
+  --ff-nav-tier: rgba(104, 224, 198, 0.24);
+  --ff-nav-text: #e4f2fc;
+
+  --ff-hero-halo: radial-gradient(
+    ellipse 52% 48% at 50% 48%,
+    rgba(6, 20, 38, 0.34) 0%,
+    rgba(6, 20, 38, 0.12) 54%,
+    rgba(6, 20, 38, 0) 100%
+  );
+  --ff-avatar-ring: rgba(226, 248, 255, 0.92);
+  --ff-avatar-halo: rgba(116, 232, 204, 0.40);
+
+  --global-bg: #0d1b2e;
+  --font-color: rgba(232, 243, 251, 0.90);
+  --text-highlight-color: #f5faff;
+  --card-bg: var(--ff-card-surface);
+  --card-meta: rgba(186, 212, 230, 0.80);
+  --btn-bg: rgba(18, 36, 58, 0.80);
+  --btn-color: #d8eefc;
+  --btn-hover-color: #7ae8ca;
+  --toc-link-color: rgba(208, 228, 244, 0.78);
+  --blockquote-color: rgba(218, 234, 248, 0.88);
+  --blockquote-bg: rgba(122, 232, 202, 0.09);
+  --hr-border: rgba(122, 232, 202, 0.24);
+  --scrollbar-color: rgba(122, 232, 202, 0.50);
+  --default-bg-color: #7ae8ca;
+  --pseudo-hover: #8ad4f8;
+  --zoom-bg: #0d1b2e;
+}
+
+/* --------------------------------------------------------------------------
+   1. Seamless Dual-Wallpaper Stage (#web_bg)
+   -------------------------------------------------------------------------- */
+
+#web_bg {
+  position: fixed;
+  inset: 0;
+  z-index: -999;
+  background-color: var(--global-bg);
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: background-color 0.7s var(--ff-ease);
+}
+
+#web_bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/image/all.webp');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: transparent !important;
+  opacity: 0;
+  transition: opacity 0.85s var(--ff-ease);
+  pointer-events: none;
+}
+
+[data-theme='dark'] #web_bg::before {
+  opacity: 1 !important;
+  background-color: transparent !important;
+}
+
+#web_bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 250, 246, 0.04);
+  transition: background 0.85s var(--ff-ease);
+  pointer-events: none;
+}
+
+[data-theme='dark'] #web_bg::after {
+  background: rgba(8, 20, 36, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Section — Zero Gray Curtain, Soft Feathered Aura & Breathing Avatar
+   -------------------------------------------------------------------------- */
+
+#page-header {
+  background-color: transparent !important;
+  overflow: visible;
+}
+
+#page-header::before,
+#page-header:not(.not-top-img)::before {
+  display: none !important;
+  content: none !important;
+}
+
+#page-header.full_page {
+  height: 100vh;
+}
+
+#page-header.full_page #site-info {
+  top: 32%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px;
+  background: var(--ff-hero-halo);
+  z-index: 2;
+}
+
+@keyframes ff-avatar-breathe {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 0 0 6px var(--ff-avatar-halo), 0 12px 30px rgba(48, 30, 22, 0.22);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 10px var(--ff-avatar-halo), 0 18px 38px rgba(48, 30, 22, 0.26);
+  }
+}
+
+#page-header.full_page #site-info::before {
+  content: '';
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: url('/image/head.webp') center 18% / cover no-repeat;
+  border: 3px solid var(--ff-avatar-ring);
+  animation: ff-avatar-breathe 6.5s ease-in-out infinite;
+  transition: border-color 0.6s var(--ff-ease);
+}
+
+#page-header #site-title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 0 3px 16px rgba(44, 24, 16, 0.34), 0 1px 4px rgba(44, 24, 16, 0.24);
+}
+
+#page-header #site-subtitle {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 1.06em;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 12px rgba(44, 24, 16, 0.30);
+}
+
+#page-header.full_page #site_social_icons {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+#page-header.full_page #site_social_icons .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 6px;
+  border-radius: 50%;
+  background: rgba(255, 252, 248, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 1.05em;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.62), 0 4px 14px rgba(32, 18, 12, 0.14);
+  transition: transform 0.38s var(--ff-spring), background 0.38s var(--ff-ease);
+}
+
+#page-header.full_page #site_social_icons .social-icon:hover {
+  transform: translateY(-3px) scale(1.09);
+  background: rgba(255, 252, 248, 0.38);
+}
+
+#page-header #scroll-down {
+  bottom: 92px;
+  z-index: 4;
+}
+
+#page-header #scroll-down .scroll-down-effects {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 22px;
+  text-shadow: 0 2px 10px rgba(40, 24, 16, 0.32);
+}
+
+#page-header.not-home-page,
+#page-header.post-bg {
+  height: 310px;
+}
+
+#page-header #page-site-info {
+  top: 128px;
+  z-index: 2;
+}
+
+#page-header #post-info {
+  z-index: 2;
+  background: var(--ff-hero-halo);
+  padding-top: 18px !important;
+  padding-bottom: 18px !important;
+}
+
+#page-header #post-info #post-title {
+  text-shadow: 0 3px 16px rgba(32, 20, 16, 0.34);
+}
+
+/* --------------------------------------------------------------------------
+   3. Painterly 4-Layer Ocean Wave Horizon (#ff-wave-horizon) & Lagoon
+   -------------------------------------------------------------------------- */
+
+.ff-wave-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ff-wave-full { height: 150px; }
+.ff-wave-compact { height: 92px; }
+
+.ff-wave-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes ff-wave-drift-fwd {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-720px, 3px, 0); }
+  100% { transform: translate3d(-1440px, 0, 0); }
+}
+
+@keyframes ff-wave-drift-rev {
+  0% { transform: translate3d(-1440px, 0, 0); }
+  50% { transform: translate3d(-720px, -3px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.ff-wave-track path {
+  stroke: none;
+  transition: fill 0.75s var(--ff-ease);
+}
+
+.ff-wave-1 { animation: ff-wave-drift-fwd 36s linear infinite; }
+.ff-wave-1 path { fill: var(--ff-wave-1); }
+
+.ff-wave-2 { animation: ff-wave-drift-rev 27s linear infinite; }
+.ff-wave-2 path { fill: var(--ff-wave-2); }
+
+.ff-wave-3 { animation: ff-wave-drift-fwd 20s linear infinite; }
+.ff-wave-3 path { fill: var(--ff-wave-3); }
+
+.ff-wave-4 { animation: ff-wave-drift-rev 15s linear infinite; }
+.ff-wave-4 path { fill: var(--ff-wave-4); }
+
+/* Stepped multi-band cel-shaded lagoon stage continuing below Wave Tier 4 */
+.ff-lagoon-stage {
+  position: relative;
+  width: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    180deg,
+    var(--ff-lagoon-top) 0%,
+    var(--ff-lagoon-top) 16%,
+    var(--ff-lagoon-mid) 44%,
+    var(--ff-lagoon-mid) 74%,
+    var(--ff-lagoon-bottom) 100%
+  );
+  transition: background 0.75s var(--ff-ease);
+}
+
+.ff-lagoon-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(460px 340px at 12% 20%, var(--ff-card-wash-1) 0%, transparent 66%),
+    radial-gradient(500px 380px at 88% 66%, var(--ff-card-wash-2) 0%, transparent 68%);
+  opacity: 0.75;
+}
+
+.ff-lagoon-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Global Surface Waves inside cards, post, TOC & floating capsule nav */
+.ff-surface-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+.ff-waves-card { height: 68px; }
+.ff-waves-post { height: 76px; opacity: 0.82; }
+.ff-waves-toc { height: 46px; opacity: 0.78; }
+.ff-waves-nav {
+  height: 26px;
+  opacity: 0;
+  transition: opacity 0.45s var(--ff-ease);
+}
+
+#page-header.nav-fixed > #nav .ff-waves-nav,
+#page-header.not-top-img > #nav .ff-waves-nav {
+  opacity: 0.85;
+}
+
+.ff-sw-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes ff-sw-fwd {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-450px, 2px, 0); }
+  100% { transform: translate3d(-900px, 0, 0); }
+}
+
+@keyframes ff-sw-rev {
+  0% { transform: translate3d(-900px, 0, 0); }
+  50% { transform: translate3d(-450px, -2px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.ff-sw-track path {
+  stroke: none;
+  transition: fill 0.7s var(--ff-ease);
+}
+
+.ff-sw-1 { animation: ff-sw-fwd 22s linear infinite; }
+.ff-sw-1 path { fill: var(--ff-sw-1); }
+
+.ff-sw-2 { animation: ff-sw-rev 16s linear infinite; }
+.ff-sw-2 path { fill: var(--ff-sw-2); }
+
+.ff-sw-3 { animation: ff-sw-fwd 12s linear infinite; }
+.ff-sw-3 path { fill: var(--ff-sw-3); }
+
+@media screen and (max-width: 768px) {
+  .ff-wave-full { height: 96px; }
+  .ff-wave-compact { height: 64px; }
+  #page-header #scroll-down { bottom: 64px; }
+  #page-header.full_page #site-info { top: 28%; }
+  #page-header.full_page #site-info::before {
+    width: 82px;
+    height: 82px;
+    margin-bottom: 14px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Floating Cloud Capsule Navigation (#nav)
+   -------------------------------------------------------------------------- */
+
+#page-header #nav {
+  padding: 0 34px;
+  overflow: hidden;
+  transition:
+    top 0.45s var(--ff-ease),
+    width 0.45s var(--ff-ease),
+    border-radius 0.45s var(--ff-ease),
+    background 0.45s var(--ff-ease),
+    box-shadow 0.45s var(--ff-ease),
+    padding 0.45s var(--ff-ease);
+}
+
+#nav > #blog-info,
+#nav > #menus {
+  position: relative;
+  z-index: 2;
+}
+
+#page-header:not(.nav-fixed):not(.not-top-img) > #nav {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#page-header:not(.nav-fixed):not(.not-top-img) > #nav a,
+#page-header:not(.nav-fixed):not(.not-top-img) > #nav span.site-page,
+#page-header:not(.nav-fixed):not(.not-top-img) > #nav .site-name {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 10px rgba(40, 22, 14, 0.30);
+}
+
+#page-header.nav-fixed > #nav,
+#page-header.not-top-img > #nav {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 32px), 820px);
+  height: 54px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--ff-nav-bg) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: none !important;
+  box-shadow:
+    inset 0 1.5px 0 var(--ff-bubble-top-gloss),
+    inset 0 -4px 12px var(--ff-bubble-bottom-glow),
+    0 6px 0 var(--ff-nav-tier),
+    0 14px 32px rgba(72, 46, 32, 0.10) !important;
+}
+
+#page-header.nav-fixed > #nav a,
+#page-header.nav-fixed > #nav span.site-page,
+#page-header.nav-fixed > #nav .site-name,
+#page-header.not-top-img > #nav a,
+#page-header.not-top-img > #nav span.site-page,
+#page-header.not-top-img > #nav .site-name {
+  color: var(--ff-nav-text) !important;
+  text-shadow: none !important;
+}
+
+#nav .site-name {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+#nav .menus_items .menus_item {
+  padding: 0 12px;
+}
+
+#nav a::after {
+  background-color: var(--ff-accent) !important;
+  height: 2.5px;
+  border-radius: 999px;
+  transition: width 0.35s var(--ff-ease) !important;
+}
+
+@media screen and (max-width: 768px) {
+  #page-header #nav { padding: 0 18px; }
+  #page-header.nav-fixed > #nav,
+  #page-header.not-top-img > #nav {
+    top: 10px;
+    width: calc(100% - 20px);
+    padding: 0 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Minimalist Single-Column Layout & Clean Post TOC
+   -------------------------------------------------------------------------- */
+
+#body-wrap.page #aside-content {
+  display: none !important;
+}
+
+#body-wrap.page #content-inner {
+  max-width: 820px;
+  padding: 36px 22px 56px;
+}
+
+#body-wrap.page #content-inner > div:first-child {
+  width: 100% !important;
+}
+
+#body-wrap.post #content-inner {
+  max-width: 1120px;
+  padding: 38px 22px 56px;
+}
+
+#body-wrap.post #content-inner:not(:has(#card-toc)) {
+  max-width: 860px;
+}
+
+#body-wrap.post #content-inner:not(:has(#card-toc)) > div:first-child {
+  width: 100% !important;
+}
+
+#body-wrap.post #aside-content:not(:has(#card-toc)) {
+  display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+  #body-wrap.page #content-inner,
+  #body-wrap.post #content-inner {
+    padding: 24px 16px 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Bubble-Cake Layered Cards (Selector Fixed: #recent-posts .recent-post-item)
+   -------------------------------------------------------------------------- */
+
+@keyframes ff-tier-breathe {
+  0%, 100% { transform: translate(8px, 9px); }
+  50% { transform: translate(10px, 11px); }
+}
+
+@keyframes ff-tier-breathe-2 {
+  0%, 100% { transform: translate(15px, 16px); }
+  50% { transform: translate(17.5px, 18.5px); }
+}
+
+@keyframes ff-liquid-morph {
+  0%, 100% {
+    border-radius: 62% 38% 48% 52% / 58% 44% 56% 42%;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    border-radius: 46% 54% 62% 38% / 44% 60% 40% 56%;
+    transform: translate(-10px, -6px) scale(1.08);
+  }
+}
+
+/* Outer wrapper stays transparent so ::before & ::after sit cleanly BEHIND .recent-post-info */
+#recent-posts .recent-post-item {
+  position: relative;
+  display: block !important;
+  height: auto !important;
+  margin-bottom: 38px;
+  padding: 0;
+  border: none !important;
+  border-radius: 26px !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  isolation: isolate;
+  transition:
+    transform 0.48s var(--ff-spring),
+    opacity 0.72s var(--ff-ease);
+}
+
+#recent-posts .recent-post-item.ff-reveal-pending {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+}
+
+#recent-posts .recent-post-item.ff-reveal-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Tier 1 pastel cake backing layer */
+#recent-posts .recent-post-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: var(--ff-card-tier-back);
+  transform: translate(8px, 9px);
+  z-index: 0;
+  pointer-events: none;
+  animation: ff-tier-breathe 8s ease-in-out infinite;
+  transition:
+    transform 0.48s var(--ff-spring),
+    background 0.42s var(--ff-ease);
+}
+
+/* Tier 2 outer softer pastel cake layer */
+#recent-posts .recent-post-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  background: var(--ff-card-tier-back-2);
+  transform: translate(15px, 16px);
+  z-index: -1;
+  pointer-events: none;
+  animation: ff-tier-breathe-2 9.5s ease-in-out infinite;
+  transition:
+    transform 0.52s var(--ff-spring),
+    background 0.42s var(--ff-ease);
+}
+
+/* Front glossy translucent bubble layer */
+#recent-posts .recent-post-item > .recent-post-info {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 32px 38px 36px !important;
+  width: 100% !important;
+  background-color: var(--ff-card-surface);
+  background-image: radial-gradient(
+    280px circle at var(--mx, 18%) var(--my, 12%),
+    var(--ff-bubble-sheen) 0%,
+    transparent 65%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 2px 0 var(--ff-bubble-top-gloss),
+    inset 0 -10px 22px var(--ff-bubble-bottom-glow),
+    var(--ff-card-shadow);
+  transition:
+    box-shadow 0.45s var(--ff-ease),
+    background-color 0.55s var(--ff-ease);
+}
+
+#recent-posts .recent-post-item > .recent-post-info > *:not(.ff-surface-waves):not(.ff-bubble-glint) {
+  position: relative;
+  z-index: 2;
+}
+
+#recent-posts .recent-post-item:hover {
+  transform: translateY(-6px);
+}
+
+#recent-posts .recent-post-item:active {
+  transform: translateY(-2px) scale(0.988);
+}
+
+#recent-posts .recent-post-item:hover::before {
+  animation: none;
+  transform: translate(11px, 12px);
+  background: var(--ff-card-tier-back-hover);
+}
+
+#recent-posts .recent-post-item:hover::after {
+  animation: none;
+  transform: translate(20px, 21px);
+}
+
+#recent-posts .recent-post-item:hover > .recent-post-info {
+  box-shadow:
+    inset 0 2.5px 0 var(--ff-bubble-top-gloss),
+    inset 0 -14px 28px var(--ff-bubble-bottom-glow),
+    var(--ff-card-shadow-hover);
+}
+
+/* Animated organic watercolor liquid wash inside bottom-right of card */
+#recent-posts .recent-post-item > .recent-post-info::before {
+  content: '';
+  position: absolute;
+  right: -40px;
+  bottom: -54px;
+  width: 248px;
+  height: 176px;
+  border-radius: 62% 38% 48% 52% / 58% 44% 56% 42%;
+  background: var(--ff-card-wash-1);
+  pointer-events: none;
+  z-index: 1;
+  animation: ff-liquid-morph 12s ease-in-out infinite;
+  transition: opacity 0.45s var(--ff-ease);
+}
+
+/* Hover micro-cue */
+#recent-posts .recent-post-item > .recent-post-info::after {
+  content: '阅读全文 →';
+  position: absolute;
+  right: 34px;
+  bottom: 24px;
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ff-accent);
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.38s var(--ff-ease), transform 0.38s var(--ff-spring);
+}
+
+#recent-posts .recent-post-item:hover > .recent-post-info::after {
+  opacity: 0.94;
+  transform: translateX(0);
+}
+
+/* Anime curved bubble specular highlight in upper-left of each card */
+.ff-bubble-glint {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  width: 34px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  transform: rotate(-10deg);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.80;
+  transition: opacity 0.35s var(--ff-ease), transform 0.45s var(--ff-spring);
+}
+
+.ff-bubble-glint::after {
+  content: '';
+  position: absolute;
+  left: 38px;
+  top: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.74);
+}
+
+[data-theme='dark'] .ff-bubble-glint {
+  background: linear-gradient(
+    90deg,
+    rgba(220, 250, 255, 0.56) 0%,
+    rgba(220, 250, 255, 0.06) 100%
+  );
+}
+
+[data-theme='dark'] .ff-bubble-glint::after {
+  background: rgba(220, 250, 255, 0.46);
+}
+
+#recent-posts .recent-post-item:hover .ff-bubble-glint {
+  opacity: 1;
+  transform: rotate(-8deg) scale(1.08);
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-title {
+  font-size: 1.54em;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 0.01em;
+  color: var(--text-highlight-color);
+  transition: color 0.32s var(--ff-ease);
+}
+
+#recent-posts .recent-post-item:hover > .recent-post-info > .article-title,
+#recent-posts .recent-post-item > .recent-post-info > .article-title:hover {
+  color: var(--ff-accent) !important;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-meta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 14px;
+  color: var(--card-meta);
+  font-size: 0.88em;
+}
+
+#recent-posts .article-meta-wrap .article-meta-separator {
+  opacity: 0.35;
+  margin: 0 2px;
+}
+
+#recent-posts .article-meta-wrap .article-meta__categories {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--ff-pill-bg);
+  color: var(--ff-pill-text) !important;
+  font-weight: 600;
+  font-size: 0.92em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 3px 0 var(--ff-pill-tier);
+  transition: background 0.3s var(--ff-ease), transform 0.35s var(--ff-spring);
+}
+
+#recent-posts .article-meta-wrap .article-meta__categories:hover {
+  background: var(--ff-pill-hover);
+  transform: translateY(-2px) scale(1.04);
+}
+
+#recent-posts .article-meta-wrap .fa-inbox {
+  display: none;
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .content {
+  margin-top: 2px;
+  padding-right: 76px;
+  line-height: 1.85;
+  color: var(--font-color);
+  opacity: 0.94;
+}
+
+/* Single-element panels (#post, #page, #archive, #card-toc):
+   overflow: hidden clips inner .ff-surface-waves cleanly, while 2-tier cake box-shadow renders outside */
+#body-wrap.page #content-inner > div:first-child:not(.nc),
+#body-wrap.post #post,
+#aside-content .card-widget {
+  position: relative;
+  overflow: hidden !important;
+  border: none !important;
+  border-radius: 26px !important;
+  background: var(--ff-card-surface) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow:
+    inset 0 2px 0 var(--ff-bubble-top-gloss),
+    inset 0 -10px 24px var(--ff-bubble-bottom-glow),
+    8px 9px 0 0 var(--ff-card-tier-back),
+    15px 16px 0 0 var(--ff-card-tier-back-2),
+    var(--ff-card-shadow) !important;
+  transition:
+    box-shadow 0.45s var(--ff-ease),
+    background 0.55s var(--ff-ease);
+}
+
+#post > *:not(.ff-surface-waves),
+#body-wrap.page #content-inner > div:first-child:not(.nc) > *:not(.ff-surface-waves),
+#card-toc > *:not(.ff-surface-waves) {
+  position: relative;
+  z-index: 2;
+}
+
+#body-wrap.page #content-inner > div:first-child:not(.nc),
+#body-wrap.post #post {
+  padding: 44px 48px !important;
+}
+
+@media screen and (max-width: 768px) {
+  #recent-posts .recent-post-item {
+    margin-bottom: 28px;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info {
+    padding: 26px 22px 28px !important;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info > .content {
+    padding-right: 0;
+  }
+
+  #recent-posts .recent-post-item > .recent-post-info::after {
+    display: none;
+  }
+
+  #body-wrap.page #content-inner > div:first-child:not(.nc),
+  #body-wrap.post #post {
+    padding: 28px 20px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Post Content, Painterly Headings/Quotes, Code Blocks & Sticky TOC
+   -------------------------------------------------------------------------- */
+
+#article-container h2 {
+  display: inline-block;
+  padding-bottom: 4px;
+  box-shadow: inset 0 -7px 0 var(--ff-pill-bg);
+}
+
+#article-container a {
+  color: var(--ff-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s var(--ff-ease), border-color 0.25s var(--ff-ease);
+}
+
+#article-container a:hover {
+  color: var(--ff-accent-2);
+  border-bottom-color: var(--ff-accent-2);
+}
+
+#article-container blockquote {
+  border-left: none;
+  border-radius: 18px;
+  background-color: var(--blockquote-bg);
+  box-shadow:
+    inset 0 1.5px 0 var(--ff-bubble-top-gloss),
+    6px 6px 0 var(--ff-pill-bg);
+  padding: 16px 22px;
+}
+
+#article-container hr {
+  border-color: var(--hr-border);
+}
+
+[data-theme='dark'] #article-container code:not(pre code) {
+  background: rgba(122, 232, 202, 0.13);
+  color: #9df4dc;
+}
+
+[data-theme='dark'] #article-container figure.highlight {
+  background: rgba(10, 20, 34, 0.88);
+  border-radius: 14px;
+}
+
+#aside-content #card-toc {
+  padding: 22px 22px;
+}
+
+#aside-content #card-toc .toc-content .toc-link {
+  border-radius: 10px;
+  border-left: 2.5px solid transparent;
+  padding: 5px 10px;
+  transition:
+    color 0.28s var(--ff-ease),
+    background 0.28s var(--ff-ease),
+    border-color 0.28s var(--ff-ease);
+}
+
+#aside-content #card-toc .toc-content .toc-link:hover {
+  color: var(--ff-accent);
+}
+
+#aside-content #card-toc .toc-content .toc-link.active {
+  background: var(--ff-accent-soft) !important;
+  color: var(--ff-accent) !important;
+  border-left-color: var(--ff-accent);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   8. Soft Pebble Pagination, Bubble Controls & Minimal Footer
+   -------------------------------------------------------------------------- */
+
+#pagination {
+  margin-top: 26px;
+}
+
+#pagination .page-number,
+#pagination .extend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  margin: 0 6px;
+  border-radius: 50% !important;
+  background: var(--ff-card-surface);
+  color: var(--font-color);
+  box-shadow:
+    inset 0 1.5px 0 var(--ff-bubble-top-gloss),
+    inset 0 -4px 10px var(--ff-bubble-bottom-glow),
+    0 5px 0 var(--ff-card-tier-back),
+    0 8px 18px rgba(72, 46, 30, 0.08);
+  transition:
+    transform 0.38s var(--ff-spring),
+    background 0.35s var(--ff-ease),
+    color 0.35s var(--ff-ease);
+}
+
+#pagination .page-number.current {
+  background: var(--ff-accent) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 5px 0 var(--ff-card-tier-back-hover),
+    0 10px 22px rgba(224, 125, 86, 0.28);
+}
+
+[data-theme='dark'] #pagination .page-number.current {
+  color: #0b1929 !important;
+}
+
+#pagination .page-number:hover:not(.current),
+#pagination .extend:hover {
+  transform: translateY(-3px) scale(1.06);
+  background: var(--ff-pill-bg);
+  color: var(--ff-accent);
+}
+
+#pagination.pagination-post {
+  border-radius: 22px;
+  overflow: hidden;
+  border: none;
+  box-shadow:
+    inset 0 1.5px 0 var(--ff-bubble-top-gloss),
+    7px 8px 0 var(--ff-card-tier-back),
+    var(--ff-card-shadow);
+}
+
+#rightside > #rightside-config-show > button,
+#rightside > #rightside-config-hide > button,
+#rightside > #rightside-config-show > a {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  background-color: var(--btn-bg) !important;
+  color: var(--btn-color) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: none !important;
+  box-shadow:
+    inset 0 1.5px 0 var(--ff-bubble-top-gloss),
+    inset 0 -4px 10px var(--ff-bubble-bottom-glow),
+    0 5px 0 var(--ff-card-tier-back),
+    0 10px 22px rgba(40, 24, 16, 0.14);
+  transition:
+    transform 0.38s var(--ff-spring),
+    background-color 0.35s var(--ff-ease),
+    color 0.35s var(--ff-ease);
+}
+
+#rightside > #rightside-config-show > button:hover,
+#rightside > #rightside-config-hide > button:hover,
+#rightside > #rightside-config-show > a:hover {
+  transform: translateY(-3px) scale(1.08);
+  background-color: var(--ff-accent) !important;
+  color: #ffffff !important;
+}
+
+#rightside > #rightside-config-show > button:active {
+  transform: scale(0.95);
+}
+
+[data-theme='dark'] #rightside > #rightside-config-show > button:hover,
+[data-theme='dark'] #rightside > #rightside-config-hide > button:hover {
+  color: #0a1829 !important;
+}
+
+#footer {
+  background: transparent !important;
+}
+
+#footer::before {
+  display: none !important;
+}
+
+#footer-wrap {
+  padding: 20px 20px 36px;
+  color: var(--card-meta);
+  text-shadow: none;
+  font-size: 0.9em;
+  letter-spacing: 0.03em;
+}
+
+#footer-wrap a {
+  color: var(--ff-accent);
+}
